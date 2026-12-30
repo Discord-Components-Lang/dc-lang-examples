@@ -35,6 +35,9 @@ for path in sorted((ROOT / "templates").glob("*.dc")):
     payload = dc.TemplateFile(path).render(name, read(f"input/{name}.json"))
     if normalize(payload) != normalize(read(f"expected/{name}.json")):
         raise AssertionError(name)
+    source = dc.import_file(ROOT / "expected" / (name + ".json"))
+    imported = dc.compile(source).render("Imported")
+    assert normalize(imported) == normalize(read(f"expected/{name}.json"))
     print(name, "OK")
 
 for case in read("errors.json"):

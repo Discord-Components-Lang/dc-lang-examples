@@ -41,3 +41,5 @@ python python/discord_demo.py discord.py
 Обе программы на Rust и Python сверяют три шаблона и [ошибки](errors.json). [Демо](python/discord_demo.py) вызывает адаптер с локальными заглушками вместо Discord. Передайте реальные interaction в greet и open_form из разных обработчиков. Поддерживаются discord.py, py-cord, disnake, nextcord и hikari. Устанавливайте discord.py и py-cord в разные окружения. [Матрица SDK](https://github.com/Discord-Components-Lang/dc-lang-python/blob/main/README.ru.md#discord).
 
 [Apache License 2.0](LICENSE)
+
+Импортируйте готовый JSON командой `dc-import expected/Rewards.json Rewards.dc`. Оба проверочных скрипта рендерят шаблон Imported и сравнивают результат с оригиналом после нормализации числовых ID компонентов.

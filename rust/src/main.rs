@@ -23,6 +23,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 format!("{}\n", serde_json::to_string_pretty(&payload)?),
             )?;
         } else {
+            let source = dcl::import_file(&expected)?;
+            let imported = dcl::compile(&source)?.render("Imported", ())?;
+            assert_eq!(normalized(imported), normalized(payload.clone()));
             assert_eq!(
                 normalized(payload),
                 normalized(serde_json::from_slice::<Value>(&fs::read(expected)?)?),

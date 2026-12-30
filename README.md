@@ -41,3 +41,5 @@ python python/discord_demo.py discord.py
 The Rust and Python runners check three templates and the same [errors](errors.json). The [demo](python/discord_demo.py) calls the adapter with offline targets. Pass real interactions to greet and open_form in separate handlers. Choose discord.py, py-cord, disnake, nextcord or hikari. Keep discord.py and py-cord in separate environments. [SDK matrix](https://github.com/Discord-Components-Lang/dc-lang-python#discord).
 
 [Apache License 2.0](LICENSE)
+
+Import any expected/*.json locally with `dc-import expected/Rewards.json Rewards.dc`. Both example runners check the generated Imported template against the original payload after component ID normalization.

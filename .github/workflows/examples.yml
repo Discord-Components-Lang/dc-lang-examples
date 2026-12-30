@@ -12,12 +12,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: Discord-Components-Lang/dc-lang-rust
-          ref: ffdecbe945ee257411e392031e6be478aa8cc6b3
+          ref: b21e417bce25233afa6e3f33faddfb73489471fc
           path: dc-lang-rust
       - uses: actions/checkout@v4
         with:
           repository: Discord-Components-Lang/dc-lang-python
-          ref: 76d965312202397fffc40731b30e5fbf876a3c91
+          ref: fe262678ad80849ccacfafcccc1b6e6cc54c2b77
           path: dc-lang-python
       - uses: actions/setup-python@v5
         with:
