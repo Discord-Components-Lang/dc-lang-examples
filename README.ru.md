@@ -29,10 +29,10 @@ cargo run --locked --manifest-path rust/Cargo.toml
 
 ## Python
 
-Установите [wheel для вашей платформы](https://github.com/Discord-Components-Lang/dc-lang-python/releases/tag/v0.1.0) и один SDK в отдельное виртуальное окружение. Запускайте из корня репозитория.
+Установите [wheel для вашей платформы](https://github.com/Discord-Components-Lang/dc-lang-python/releases/tag/v0.1.1) и один SDK в отдельное виртуальное окружение. Запускайте из корня репозитория.
 
 ```sh
-python -m pip install ./dc_lang-0.1.0-*.whl
+python -m pip install ./dc_lang-0.1.1-*.whl
 python python/check.py
 python -m pip install discord.py==2.7.1
 python python/discord_demo.py discord.py

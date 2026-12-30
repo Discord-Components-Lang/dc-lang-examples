@@ -29,10 +29,10 @@ The [runner](rust/src/main.rs) compares parsed JSON values. Change `show` to fal
 
 ## Python
 
-Install a [wheel for your platform](https://github.com/Discord-Components-Lang/dc-lang-python/releases/tag/v0.1.0) and one SDK in a virtual environment. Run from the repository root.
+Install a [wheel for your platform](https://github.com/Discord-Components-Lang/dc-lang-python/releases/tag/v0.1.1) and one SDK in a virtual environment. Run from the repository root.
 
 ```sh
-python -m pip install ./dc_lang-0.1.0-*.whl
+python -m pip install ./dc_lang-0.1.1-*.whl
 python python/check.py
 python -m pip install discord.py==2.7.1
 python python/discord_demo.py discord.py
