@@ -1,0 +1,5 @@
+[
+  {"template": "Welcome", "input": {}, "error": "Welcome: missing argument name"},
+  {"template": "Welcome", "input": {"name": 42}, "error": "Welcome: name: expected String"},
+  {"template": "Rewards", "input": {"player": {}}, "error": "Rewards: player: missing Player.name"}
+]

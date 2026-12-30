@@ -1,0 +1,10 @@
+description: "Shared DC Lang templates, reference JSON and offline Rust and Python examples."
+topics:
+  - dc-lang
+  - discord
+  - discord-bot
+  - discord-components
+  - template-language
+  - components-v2
+  - domain-specific-language
+  - examples

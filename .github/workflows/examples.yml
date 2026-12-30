@@ -1,0 +1,28 @@
+name: Examples
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: examples
+      - uses: actions/checkout@v4
+        with:
+          repository: Discord-Components-Lang/dc-lang-rust
+          ref: ffdecbe945ee257411e392031e6be478aa8cc6b3
+          path: dc-lang-rust
+      - uses: actions/checkout@v4
+        with:
+          repository: Discord-Components-Lang/dc-lang-python
+          ref: 76d965312202397fffc40731b30e5fbf876a3c91
+          path: dc-lang-python
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: cargo run --locked --manifest-path examples/rust/Cargo.toml
+      - run: python -m pip install './dc-lang-python[discordpy]'
+      - run: python examples/python/check.py
+      - run: python examples/python/discord_demo.py discord.py
