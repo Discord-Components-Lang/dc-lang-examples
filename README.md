@@ -57,4 +57,8 @@ message Welcome(first: String, second: String) {
 }
 ```
 
-Pass `{"first":"Ada","second":"Lin"}` to `Welcome` to produce two text elements. Components can call other components in the same file without recursion. Pass caller data explicitly. Only messages and modals appear as preview and render targets. Calls inside modals are invalid.
+Pass `{"first":"Ada","second":"Lin"}` to `Welcome` to produce two text elements. Components can call other components without recursion. Pass caller data explicitly. Only messages and modals appear as preview and render targets. Calls inside modals are invalid.
+
+## Modules
+
+[Modules.dc](templates/Modules.dc) imports three declarations from [shared.dc](templates/lib/shared.dc). Both runners compare the result to the [expected payload](expected/Modules.json).

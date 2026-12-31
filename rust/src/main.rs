@@ -11,10 +11,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             continue;
         }
         let name = path.file_stem().unwrap().to_str().unwrap();
-        let template = fs::read_to_string(root.join(format!("templates/{name}.dc")))?;
         let input: Value =
             serde_json::from_slice(&fs::read(root.join(format!("input/{name}.json")))?)?;
-        let payload = dcl::compile(&template)?.render(name, input)?;
+        let payload = dcl::compile_file(&root.join("templates"), &format!("{name}.dc"))?
+            .render(name, input)?;
         println!("{}", serde_json::to_string_pretty(&payload)?);
         let expected = root.join(format!("expected/{name}.json"));
         if std::env::args().nth(1).as_deref() == Some("--update") {
