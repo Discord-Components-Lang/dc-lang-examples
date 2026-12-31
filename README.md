@@ -43,3 +43,18 @@ The Rust and Python runners check three templates and the same [errors](errors.j
 [Apache License 2.0](LICENSE)
 
 Import any expected/*.json locally with `dc-import expected/Rewards.json Rewards.dc`. Both example runners check the generated Imported template against the original payload after component ID normalization.
+
+
+## Reusable message elements
+
+```dc
+component Greeting(user_name: String) {
+    text("Hello, $user_name!")
+}
+message Welcome(first: String, second: String) {
+    Greeting(user_name=first)
+    Greeting(user_name=second)
+}
+```
+
+Pass `{"first":"Ada","second":"Lin"}` to `Welcome` to produce two text elements. Components can call other components in the same file without recursion. Pass caller data explicitly. Only messages and modals appear as preview and render targets. Calls inside modals are invalid.

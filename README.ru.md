@@ -43,3 +43,18 @@ python python/discord_demo.py discord.py
 [Apache License 2.0](LICENSE)
 
 Импортируйте готовый JSON командой `dc-import expected/Rewards.json Rewards.dc`. Оба проверочных скрипта рендерят шаблон Imported и сравнивают результат с оригиналом после нормализации числовых ID компонентов.
+
+
+## Повторное использование элементов
+
+```dc
+component Greeting(user_name: String) {
+    text("Hello, $user_name!")
+}
+message Welcome(first: String, second: String) {
+    Greeting(user_name=first)
+    Greeting(user_name=second)
+}
+```
+
+Передайте `{"first":"Ada","second":"Lin"}` в `Welcome`. Два вызова создают два текста. Компоненты могут вызывать друг друга в пределах файла без рекурсии. Передавайте данные через параметры. В превью и при отправке выбирайте сообщение или форму. Внутри формы вызовы запрещены.
