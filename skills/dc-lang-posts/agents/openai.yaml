@@ -1,0 +1,4 @@
+interface:
+  display_name: "DC Lang Posts"
+  short_description: "Create and verify Discord posts in DC Lang"
+  default_prompt: "Use $dc-lang-posts to turn my brief into a tested .dc post and list its attachments."

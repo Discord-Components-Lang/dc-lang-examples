@@ -26,3 +26,4 @@ jobs:
       - run: python -m pip install './dc-lang-python[discordpy]'
       - run: python examples/python/check.py
       - run: python examples/python/discord_demo.py discord.py
+      - run: python -B examples/skills/dc-lang-posts/scripts/test_posts.py

@@ -1,0 +1,9 @@
+message Moon {
+    container {
+        text("## Наблюдаем Луну")
+        text("Найдите границу света и тени. Где лучше видны кратеры?")
+        media_gallery {
+            media(url="attachment://moon.png", description="Телескоп на холме под серпом Луны")
+        }
+    }
+}
