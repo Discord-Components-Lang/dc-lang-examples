@@ -1,21 +1,31 @@
-[English](README.md) · **Русский**
-
-<p align="center">
+<div align="center">
+  <p><strong>Русский</strong> · <a href="README.md">English</a></p>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset=".github/logo-dark.svg">
-    <img alt="DC Lang" width="360" src=".github/logo-light.svg">
+    <source media="(prefers-color-scheme: light)" srcset=".github/logo-light.svg">
+    <img alt="DC Lang" src=".github/logo-light.svg" width="420">
   </picture>
-</p>
+  <p>Сравните шаблон, входные данные и результат без токена бота.</p>
+</div>
 
-# DC Lang · Examples
+<div align="center">
 
-Сравните шаблон, входные данные и результат без токена бота.
+[![DC Lang-0.6.0](https://img.shields.io/badge/DC_Lang-0.6.0-5865f2)](https://github.com/Discord-Components-Lang/.github/blob/main/spec/index.ru.md) [![Apache 2.0](https://img.shields.io/badge/license-Apache--2.0-286a92)](LICENSE)
+
+<a href="#шаблоны-и-данные">Шаблоны и данные</a> · <a href="#rust">Rust</a> · <a href="#python">Python</a> · <a href="#модули">Модули</a>
+</div>
+
+---
+
+## Шаблоны и данные
 
 | .dc | JSON → | → JSON |
 | --- | --- | --- |
 | [Welcome](templates/Welcome.dc) | [Ada](input/Welcome.json) | [Сообщение](expected/Welcome.json) |
 | [Feedback](templates/Feedback.dc) | [{}](input/Feedback.json) | [Форма](expected/Feedback.json) |
 | [Rewards](templates/Rewards.dc) | [Player](input/Rewards.json) | [Rewards](expected/Rewards.json) |
+| [Greetings](templates/Greetings.dc) | [JSON](input/Greetings.json) | [JSON](expected/Greetings.json) |
+| [Modules](templates/Modules.dc) | [JSON](input/Modules.json) | [JSON](expected/Modules.json) |
 
 ## Rust
 
@@ -29,16 +39,16 @@ cargo run --locked --manifest-path rust/Cargo.toml
 
 ## Python
 
-Установите [wheel для вашей платформы](https://github.com/Discord-Components-Lang/dc-lang-python/releases/tag/v0.1.1) и один SDK в отдельное виртуальное окружение. Запускайте из корня репозитория.
+Установите [wheel для вашей платформы](https://github.com/Discord-Components-Lang/dc-lang-python/releases/tag/v0.3.0) и один SDK в отдельное виртуальное окружение. Запускайте из корня репозитория.
 
 ```sh
-python -m pip install ./dc_lang-0.1.1-*.whl
+python -m pip install ./dc_lang-0.3.0-*.whl
 python python/check.py
 python -m pip install discord.py==2.7.1
 python python/discord_demo.py discord.py
 ```
 
-Обе программы на Rust и Python сверяют три шаблона и [ошибки](errors.json). [Демо](python/discord_demo.py) вызывает адаптер с локальными заглушками вместо Discord. Передайте реальные interaction в greet и open_form из разных обработчиков. Поддерживаются discord.py, py-cord, disnake, nextcord и hikari. Устанавливайте discord.py и py-cord в разные окружения. [Матрица SDK](https://github.com/Discord-Components-Lang/dc-lang-python/blob/main/README.ru.md#discord).
+Обе программы на Rust и Python сверяют пять шаблонов и [ошибки](errors.json). [Демо](python/discord_demo.py) вызывает адаптер с локальными заглушками вместо Discord. Передайте реальные interaction в greet и open_form из разных обработчиков. Поддерживаются discord.py, py-cord, disnake, nextcord и hikari. Устанавливайте discord.py и py-cord в разные окружения. [Матрица SDK](https://github.com/Discord-Components-Lang/dc-lang-python/blob/main/README.ru.md#discord).
 
 [Apache License 2.0](LICENSE)
 

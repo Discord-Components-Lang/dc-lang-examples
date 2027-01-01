@@ -1,21 +1,31 @@
-**English** · [Русский](README.ru.md)
-
-<p align="center">
+<div align="center">
+  <p><a href="README.ru.md">Русский</a> · <strong>English</strong></p>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset=".github/logo-dark.svg">
-    <img alt="DC Lang" width="360" src=".github/logo-light.svg">
+    <source media="(prefers-color-scheme: light)" srcset=".github/logo-light.svg">
+    <img alt="DC Lang" src=".github/logo-light.svg" width="420">
   </picture>
-</p>
+  <p>Compare a template, its input and the resulting Discord payload without a bot token.</p>
+</div>
 
-# DC Lang · Examples
+<div align="center">
 
-Compare a template, its input and the resulting Discord payload without a bot token.
+[![DC Lang-0.6.0](https://img.shields.io/badge/DC_Lang-0.6.0-5865f2)](https://github.com/Discord-Components-Lang/.github/blob/main/spec/index.md) [![Apache 2.0](https://img.shields.io/badge/license-Apache--2.0-286a92)](LICENSE)
+
+<a href="#test-cases">Test cases</a> · <a href="#rust">Rust</a> · <a href="#python">Python</a> · <a href="#modules">Modules</a>
+</div>
+
+---
+
+## Test cases
 
 | .dc | JSON → | → JSON |
 | --- | --- | --- |
 | [Welcome](templates/Welcome.dc) | [Ada](input/Welcome.json) | [Message](expected/Welcome.json) |
 | [Feedback](templates/Feedback.dc) | [{}](input/Feedback.json) | [Modal](expected/Feedback.json) |
 | [Rewards](templates/Rewards.dc) | [Player](input/Rewards.json) | [Rewards](expected/Rewards.json) |
+| [Greetings](templates/Greetings.dc) | [JSON](input/Greetings.json) | [JSON](expected/Greetings.json) |
+| [Modules](templates/Modules.dc) | [JSON](input/Modules.json) | [JSON](expected/Modules.json) |
 
 ## Rust
 
@@ -29,16 +39,16 @@ The [runner](rust/src/main.rs) compares parsed JSON values. Change `show` to fal
 
 ## Python
 
-Install a [wheel for your platform](https://github.com/Discord-Components-Lang/dc-lang-python/releases/tag/v0.1.1) and one SDK in a virtual environment. Run from the repository root.
+Install a [wheel for your platform](https://github.com/Discord-Components-Lang/dc-lang-python/releases/tag/v0.3.0) and one SDK in a virtual environment. Run from the repository root.
 
 ```sh
-python -m pip install ./dc_lang-0.1.1-*.whl
+python -m pip install ./dc_lang-0.3.0-*.whl
 python python/check.py
 python -m pip install discord.py==2.7.1
 python python/discord_demo.py discord.py
 ```
 
-The Rust and Python runners check three templates and the same [errors](errors.json). The [demo](python/discord_demo.py) calls the adapter with offline targets. Pass real interactions to greet and open_form in separate handlers. Choose discord.py, py-cord, disnake, nextcord or hikari. Keep discord.py and py-cord in separate environments. [SDK matrix](https://github.com/Discord-Components-Lang/dc-lang-python#discord).
+The Rust and Python runners check five templates and the same [errors](errors.json). The [demo](python/discord_demo.py) calls the adapter with offline targets. Pass real interactions to greet and open_form in separate handlers. Choose discord.py, py-cord, disnake, nextcord or hikari. Keep discord.py and py-cord in separate environments. [SDK matrix](https://github.com/Discord-Components-Lang/dc-lang-python#discord).
 
 [Apache License 2.0](LICENSE)
 
